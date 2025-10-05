@@ -12,7 +12,7 @@ pipeline {
         stage('Deploy to S3') {
             steps {
                 // The IAM role on the EC2 instance provides credentials for this command.
-                sh 'aws s3 sync . s3://static-website-jenkins-909972289357-us-east-1 --acl public-read --delete'
+                sh 'aws s3 sync . static-website-jenkins-909972289357-us-east-1 --delete'
                 echo "Deployment to S3 complete."
             }
         }
